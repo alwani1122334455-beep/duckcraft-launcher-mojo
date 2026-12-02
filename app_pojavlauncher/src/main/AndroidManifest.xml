@@ -109,6 +109,7 @@
         </activity-alias>
         <activity
             android:name="net.kdt.pojavlaunch.LauncherActivity"
+            android:screenOrientation="sensorLandscape"
             android:label="@string/app_short_name"
             android:windowSoftInputMode="adjustResize"/>
         <activity
