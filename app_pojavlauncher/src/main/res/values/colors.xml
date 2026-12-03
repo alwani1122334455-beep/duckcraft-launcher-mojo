@@ -3,15 +3,18 @@
     <color name="control_button_color">#4CFFC107</color>
     <color name="control_button_pressed_color">#4D000000</color>
 
-    <color name="minebutton_color">#FFC107</color>
-    <color name="background_app">#1A1F16</color>
+    <color name="k67_red">#B3182A</color>
+    <color name="k67_red_light">#E03545</color>
+
+    <color name="minebutton_color">#B3182A</color>
+    <color name="background_app">#0F0809</color>
     <color name="divider">@color/background_overlay</color>
-    <color name="background_overlay">#2B3322</color>
-    <color name="background_status_bar">#14180F</color>
-    <color name="background_bottom_bar">#1F2618</color>
+    <color name="background_overlay">#2A1316</color>
+    <color name="background_status_bar">#0A0506</color>
+    <color name="background_bottom_bar">#1B0E10</color>
     <color name="icon_outline_color">#FFFFFF</color>
 
     <color name="primary_text">#FFFFFF</color>
-    <color name="secondary_text">#B8C9A8</color>
-    <color name="accent_green">#4CAF50</color>
+    <color name="secondary_text">#D1A5AA</color>
+    <color name="accent_green">#E03545</color>
 </resources>
