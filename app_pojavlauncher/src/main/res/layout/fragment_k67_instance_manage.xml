@@ -8,6 +8,7 @@
     android:paddingTop="@dimen/_12sdp"
     android:paddingBottom="@dimen/_12sdp">
 
+    <!-- الهيدر -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -16,128 +17,229 @@
         android:orientation="horizontal"
         android:padding="@dimen/_10sdp">
 
+        <TextView
+            android:id="@+id/k67_manage_edit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/_6sdp"
+            android:background="@drawable/k67_input"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingHorizontal="@dimen/_12sdp"
+            android:paddingVertical="@dimen/_10sdp"
+            android:text="إعدادات"
+            android:textColor="@color/primary_text"
+            android:textSize="@dimen/_10ssp" />
+
+        <TextView
+            android:id="@+id/k67_manage_play"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/k67_banner"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingHorizontal="@dimen/_20sdp"
+            android:paddingVertical="@dimen/_10sdp"
+            android:text="تشغيل"
+            android:textColor="@color/primary_text"
+            android:textSize="@dimen/_12ssp"
+            android:textStyle="bold" />
+
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/_10sdp">
+
+            <TextView
+                android:id="@+id/k67_manage_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="right"
+                android:background="@drawable/k67_input"
+                android:paddingHorizontal="@dimen/_8sdp"
+                android:paddingVertical="@dimen/_2sdp"
+                android:textColor="@color/k67_red_light"
+                android:textSize="@dimen/_9ssp" />
 
             <TextView
                 android:id="@+id/k67_manage_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
+                android:gravity="right"
                 android:maxLines="1"
                 android:textColor="@color/primary_text"
                 android:textSize="@dimen/_14ssp"
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/k67_manage_subtitle"
+                android:id="@+id/k67_manage_status"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="right"
                 android:textColor="@color/secondary_text"
-                android:textSize="@dimen/_10ssp" />
+                android:textSize="@dimen/_9ssp" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/k67_manage_edit"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/k67_banner"
-            android:clickable="true"
-            android:focusable="true"
-            android:paddingHorizontal="@dimen/_14sdp"
-            android:paddingVertical="@dimen/_8sdp"
-            android:text="تعديل"
-            android:textColor="@color/primary_text"
-            android:textSize="@dimen/_10ssp" />
+        <ImageView
+            android:id="@+id/k67_manage_icon"
+            android:layout_width="@dimen/_44sdp"
+            android:layout_height="@dimen/_44sdp"
+            android:contentDescription="@null"
+            android:scaleType="fitCenter" />
     </LinearLayout>
 
-    <LinearLayout
+    <!-- التبويبات -->
+    <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_8sdp"
-        android:orientation="horizontal">
+        android:scrollbars="none">
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/k67_tab_mods"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/_36sdp"
-            android:layout_weight="1"
-            android:layout_marginEnd="@dimen/_4sdp"
-            android:background="@drawable/k67_nav_item"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="المودات"
-            android:textColor="@color/primary_text"
-            android:textSize="@dimen/_10ssp" />
+            <TextView
+                android:id="@+id/k67_tab_0"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_34sdp"
+                android:layout_marginEnd="@dimen/_4sdp"
+                android:background="@drawable/k67_nav_item"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingHorizontal="@dimen/_14sdp"
+                android:text="المودات"
+                android:textColor="@color/primary_text"
+                android:textSize="@dimen/_10ssp" />
 
-        <TextView
-            android:id="@+id/k67_tab_packs"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/_36sdp"
-            android:layout_weight="1"
-            android:layout_marginEnd="@dimen/_4sdp"
-            android:background="@drawable/k67_nav_item"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="الريسورس باكات"
-            android:textColor="@color/primary_text"
-            android:textSize="@dimen/_10ssp" />
+            <TextView
+                android:id="@+id/k67_tab_1"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_34sdp"
+                android:layout_marginEnd="@dimen/_4sdp"
+                android:background="@drawable/k67_nav_item"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingHorizontal="@dimen/_14sdp"
+                android:text="الريسورس باكات"
+                android:textColor="@color/primary_text"
+                android:textSize="@dimen/_10ssp" />
 
-        <TextView
-            android:id="@+id/k67_tab_files"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/_36sdp"
-            android:layout_weight="1"
-            android:background="@drawable/k67_nav_item"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="الملفات"
-            android:textColor="@color/primary_text"
-            android:textSize="@dimen/_10ssp" />
-    </LinearLayout>
+            <TextView
+                android:id="@+id/k67_tab_2"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_34sdp"
+                android:layout_marginEnd="@dimen/_4sdp"
+                android:background="@drawable/k67_nav_item"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingHorizontal="@dimen/_14sdp"
+                android:text="العوالم"
+                android:textColor="@color/primary_text"
+                android:textSize="@dimen/_10ssp" />
 
-    <FrameLayout
+            <TextView
+                android:id="@+id/k67_tab_3"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_34sdp"
+                android:layout_marginEnd="@dimen/_4sdp"
+                android:background="@drawable/k67_nav_item"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingHorizontal="@dimen/_14sdp"
+                android:text="الصور"
+                android:textColor="@color/primary_text"
+                android:textSize="@dimen/_10ssp" />
+
+            <TextView
+                android:id="@+id/k67_tab_4"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_34sdp"
+                android:background="@drawable/k67_nav_item"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingHorizontal="@dimen/_14sdp"
+                android:text="الملفات"
+                android:textColor="@color/primary_text"
+                android:textSize="@dimen/_10ssp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- المحتوى -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:layout_marginTop="@dimen/_8sdp"
         android:background="@drawable/k67_card"
+        android:orientation="vertical"
         android:padding="@dimen/_6sdp">
 
-        <ListView
-            android:id="@+id/k67_manage_list"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:divider="@android:color/transparent"
-            android:dividerHeight="@dimen/_4sdp" />
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/k67_manage_empty"
+            <TextView
+                android:id="@+id/k67_manage_browse"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_36sdp"
+                android:layout_marginEnd="@dimen/_6sdp"
+                android:background="@drawable/k67_banner"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingHorizontal="@dimen/_14sdp"
+                android:textColor="@color/primary_text"
+                android:textSize="@dimen/_10ssp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/k67_manage_filter"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_36sdp"
+                android:layout_weight="1"
+                android:background="@drawable/k67_input"
+                android:gravity="center_vertical|right"
+                android:hint="فلتر في هذي النسخة"
+                android:imeOptions="flagNoExtractUi"
+                android:inputType="text"
+                android:maxLines="1"
+                android:paddingHorizontal="@dimen/_10sdp"
+                android:textColor="@color/primary_text"
+                android:textColorHint="@color/secondary_text"
+                android:textSize="@dimen/_10ssp" />
+        </LinearLayout>
+
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:text="ما فيه شيء هنا"
-            android:textColor="@color/secondary_text"
-            android:textSize="@dimen/_10ssp"
-            android:visibility="gone" />
-    </FrameLayout>
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="@dimen/_6sdp">
 
-    <TextView
-        android:id="@+id/k67_manage_action"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/_44sdp"
-        android:layout_marginTop="@dimen/_8sdp"
-        android:background="@drawable/k67_banner"
-        android:clickable="true"
-        android:focusable="true"
-        android:gravity="center"
-        android:textColor="@color/primary_text"
-        android:textSize="@dimen/_11ssp"
-        android:textStyle="bold" />
+            <ListView
+                android:id="@+id/k67_manage_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:divider="@android:color/transparent"
+                android:dividerHeight="@dimen/_4sdp" />
+
+            <TextView
+                android:id="@+id/k67_manage_empty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:textColor="@color/secondary_text"
+                android:textSize="@dimen/_10ssp"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
 </LinearLayout>
