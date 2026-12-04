@@ -59,10 +59,10 @@ public class LauncherActivity extends BaseActivity {
 
     private FragmentContainerView mFragmentView;
     private ImageButton mSettingsButton;
-    private TextView mNavHome;
-    private TextView mNavInstances;
-    private TextView mNavSettings;
-    private TextView mNavAbout;
+    private View mNavHome;
+    private View mNavInstances;
+    private View mNavSettings;
+    private View mNavAbout;
     private ProgressLayout mProgressLayout;
     private ProgressServiceKeeper mProgressServiceKeeper;
     private NotificationManager mNotificationManager;
@@ -351,9 +351,9 @@ public class LauncherActivity extends BaseActivity {
             FragmentManager manager = getSupportFragmentManager();
             if(manager.isStateSaved()) return;
             Fragment fragment = manager.findFragmentById(mFragmentView.getId());
-            if(fragment instanceof MainMenuFragment) {
-                Tools.swapFragment(this, LauncherPreferenceFragment.class, SETTING_FRAGMENT_TAG, null);
-            }
+            if(fragment instanceof LauncherPreferenceFragment) return;
+            if(!(fragment instanceof MainMenuFragment)) Tools.backToMainMenu(this);
+            Tools.swapFragment(this, LauncherPreferenceFragment.class, SETTING_FRAGMENT_TAG, null);
         });
 
         mNavInstances.setOnClickListener(v -> {
