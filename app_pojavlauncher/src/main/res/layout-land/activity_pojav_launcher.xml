@@ -48,7 +48,7 @@
             android:textSize="@dimen/_16ssp"
             android:textStyle="bold" />
 
-        <TextView
+        <LinearLayout
             android:id="@+id/nav_home"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_38sdp"
@@ -56,15 +56,27 @@
             android:background="@drawable/k67_nav_item"
             android:clickable="true"
             android:focusable="true"
-            android:gravity="center_vertical|start"
-            android:paddingHorizontal="@dimen/_8sdp"
-            android:drawableStart="@drawable/ic_px_home"
-            android:drawablePadding="@dimen/_8sdp"
-            android:text="الرئيسية"
-            android:textColor="@color/primary_text"
-            android:textSize="@dimen/_11ssp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/_8sdp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical|right"
+                android:text="الرئيسية"
+                android:textColor="@color/primary_text"
+                android:textSize="@dimen/_11ssp" />
+            <ImageView
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:contentDescription="@null"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_px_home" />
+        </LinearLayout>
 
-        <TextView
+        <LinearLayout
             android:id="@+id/nav_instances"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_38sdp"
@@ -72,15 +84,27 @@
             android:background="@drawable/k67_nav_item"
             android:clickable="true"
             android:focusable="true"
-            android:gravity="center_vertical|start"
-            android:paddingHorizontal="@dimen/_8sdp"
-            android:drawableStart="@drawable/ic_px_folder"
-            android:drawablePadding="@dimen/_8sdp"
-            android:text="النسخ"
-            android:textColor="@color/primary_text"
-            android:textSize="@dimen/_11ssp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/_8sdp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical|right"
+                android:text="النسخ"
+                android:textColor="@color/primary_text"
+                android:textSize="@dimen/_11ssp" />
+            <ImageView
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:contentDescription="@null"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_px_folder" />
+        </LinearLayout>
 
-        <TextView
+        <LinearLayout
             android:id="@+id/nav_settings"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_38sdp"
@@ -88,28 +112,52 @@
             android:background="@drawable/k67_nav_item"
             android:clickable="true"
             android:focusable="true"
-            android:gravity="center_vertical|start"
-            android:paddingHorizontal="@dimen/_8sdp"
-            android:drawableStart="@drawable/ic_px_sliders"
-            android:drawablePadding="@dimen/_8sdp"
-            android:text="الإعدادات"
-            android:textColor="@color/primary_text"
-            android:textSize="@dimen/_11ssp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/_8sdp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical|right"
+                android:text="الإعدادات"
+                android:textColor="@color/primary_text"
+                android:textSize="@dimen/_11ssp" />
+            <ImageView
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:contentDescription="@null"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_px_sliders" />
+        </LinearLayout>
 
-        <TextView
+        <LinearLayout
             android:id="@+id/nav_about"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_38sdp"
             android:background="@drawable/k67_nav_item"
             android:clickable="true"
             android:focusable="true"
-            android:gravity="center_vertical|start"
-            android:paddingHorizontal="@dimen/_8sdp"
-            android:drawableStart="@drawable/ic_px_book"
-            android:drawablePadding="@dimen/_8sdp"
-            android:text="حول"
-            android:textColor="@color/primary_text"
-            android:textSize="@dimen/_11ssp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/_8sdp">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical|right"
+                android:text="حول"
+                android:textColor="@color/primary_text"
+                android:textSize="@dimen/_11ssp" />
+            <ImageView
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:contentDescription="@null"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_px_book" />
+        </LinearLayout>
     </LinearLayout>
 
     <!-- المحتوى -->
@@ -137,7 +185,7 @@
         app:layout_constraintStart_toStartOf="@id/k67_right_guideline"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- مخفي: الكود يستخدمه، والقائمة الجانبية حلّت محله -->
+    <!-- مخفي: الكود يستخدمه -->
     <ImageButton
         android:id="@+id/setting_button"
         android:layout_width="@dimen/_44sdp"
