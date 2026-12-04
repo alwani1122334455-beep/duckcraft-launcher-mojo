@@ -12,7 +12,7 @@
 		android:layout_width="0dp"
 		android:layout_height="0dp"
 		android:orientation="vertical"
-		app:layout_constraintGuide_percent="0.68" />
+		app:layout_constraintGuide_percent="0.27" />
 
 	<ImageView
 		android:id="@+id/seasonal_background"
@@ -26,43 +26,47 @@
 		app:layout_constraintStart_toStartOf="parent"
 		app:layout_constraintEnd_toEndOf="parent" />
 
-	<!-- القائمة الجانبية -->
+	<!-- القائمة الجانبية (يسار) -->
 	<ScrollView
 		android:id="@+id/k67_sidebar"
 		android:layout_width="0dp"
 		android:layout_height="0dp"
-		android:layout_marginStart="@dimen/_6sdp"
-		android:layout_marginEnd="@dimen/_12sdp"
+		android:layout_marginStart="@dimen/_12sdp"
+		android:layout_marginEnd="@dimen/_6sdp"
 		android:layout_marginTop="@dimen/_12sdp"
 		android:layout_marginBottom="@dimen/_12sdp"
 		android:background="@drawable/k67_card"
 		app:layout_constraintTop_toTopOf="parent"
 		app:layout_constraintBottom_toBottomOf="parent"
-		app:layout_constraintStart_toStartOf="@id/pane_guideline"
-		app:layout_constraintEnd_toEndOf="parent">
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintEnd_toEndOf="@id/pane_guideline">
 		<LinearLayout
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
 			android:orientation="vertical"
-			android:padding="@dimen/_8sdp">
+			android:padding="@dimen/_6sdp">
 
 			<TextView
 				android:layout_width="match_parent"
 				android:layout_height="wrap_content"
 				android:gravity="center"
+				android:paddingTop="@dimen/_4sdp"
 				android:paddingBottom="@dimen/_8sdp"
 				android:text="67 launcher"
 				android:textColor="@color/k67_red_light"
-				android:textSize="@dimen/_18ssp"
+				android:textSize="@dimen/_16ssp"
 				android:textStyle="bold" />
 
 			<com.kdt.mcgui.LauncherMenuButton
 				android:id="@+id/news_button"
 				style="@style/LauncherMenuButton.Universal"
 				android:layout_width="match_parent"
-				android:layout_height="@dimen/_38sdp"
+				android:layout_height="@dimen/_36sdp"
 				android:gravity="center_vertical|start"
-				android:drawablePadding="@dimen/_8sdp"
+				android:drawablePadding="@dimen/_6sdp"
+				android:maxLines="1"
+				android:ellipsize="end"
+				android:textSize="@dimen/_10ssp"
 				android:text="@string/mcl_tab_wiki"
 				android:drawableStart="@drawable/ic_px_book" />
 
@@ -70,9 +74,12 @@
 				android:id="@+id/social_media_button"
 				style="@style/LauncherMenuButton.Universal"
 				android:layout_width="match_parent"
-				android:layout_height="@dimen/_38sdp"
+				android:layout_height="@dimen/_36sdp"
 				android:gravity="center_vertical|start"
-				android:drawablePadding="@dimen/_8sdp"
+				android:drawablePadding="@dimen/_6sdp"
+				android:maxLines="1"
+				android:ellipsize="end"
+				android:textSize="@dimen/_10ssp"
 				android:text="@string/mcl_button_social_media"
 				android:drawableStart="@drawable/ic_social_media" />
 
@@ -80,9 +87,12 @@
 				android:id="@+id/custom_control_button"
 				style="@style/LauncherMenuButton.Universal"
 				android:layout_width="match_parent"
-				android:layout_height="@dimen/_38sdp"
+				android:layout_height="@dimen/_36sdp"
 				android:gravity="center_vertical|start"
-				android:drawablePadding="@dimen/_8sdp"
+				android:drawablePadding="@dimen/_6sdp"
+				android:maxLines="1"
+				android:ellipsize="end"
+				android:textSize="@dimen/_10ssp"
 				android:text="@string/mcl_option_customcontrol"
 				android:drawableStart="@drawable/ic_px_gamepad" />
 
@@ -90,9 +100,12 @@
 				android:id="@+id/install_jar_button"
 				style="@style/LauncherMenuButton.Universal"
 				android:layout_width="match_parent"
-				android:layout_height="@dimen/_38sdp"
+				android:layout_height="@dimen/_36sdp"
 				android:gravity="center_vertical|start"
-				android:drawablePadding="@dimen/_8sdp"
+				android:drawablePadding="@dimen/_6sdp"
+				android:maxLines="1"
+				android:ellipsize="end"
+				android:textSize="@dimen/_10ssp"
 				android:text="@string/main_install_jar_file"
 				android:drawableStart="@drawable/ic_px_java_run" />
 
@@ -100,9 +113,12 @@
 				android:id="@+id/share_logs_button"
 				style="@style/LauncherMenuButton.Universal"
 				android:layout_width="match_parent"
-				android:layout_height="@dimen/_38sdp"
+				android:layout_height="@dimen/_36sdp"
 				android:gravity="center_vertical|start"
-				android:drawablePadding="@dimen/_8sdp"
+				android:drawablePadding="@dimen/_6sdp"
+				android:maxLines="1"
+				android:ellipsize="end"
+				android:textSize="@dimen/_10ssp"
 				android:text="@string/main_share_logs"
 				android:drawableStart="@drawable/ic_px_sharelog" />
 
@@ -110,18 +126,20 @@
 				android:id="@+id/performance_profile_button"
 				style="@style/LauncherMenuButton.Universal"
 				android:layout_width="match_parent"
-				android:layout_height="@dimen/_38sdp"
+				android:layout_height="@dimen/_36sdp"
 				android:gravity="center_vertical|start"
-				android:drawablePadding="@dimen/_8sdp"
+				android:drawablePadding="@dimen/_6sdp"
+				android:maxLines="1"
+				android:ellipsize="end"
+				android:textSize="@dimen/_10ssp"
 				android:text="@string/performance_profile_button"
 				android:drawableStart="@drawable/ic_px_speed" />
 
-			<!-- مخفيان: الكود يدوّر عليهما، وبنستبدلهما بصفحة النسخ لاحقًا -->
 			<com.kdt.mcgui.LauncherMenuButton
 				android:id="@+id/open_files_button"
 				style="@style/LauncherMenuButton.Universal"
 				android:layout_width="match_parent"
-				android:layout_height="@dimen/_38sdp"
+				android:layout_height="@dimen/_36sdp"
 				android:visibility="gone"
 				android:text="@string/mcl_button_open_directory"
 				android:drawableStart="@drawable/ic_px_folder" />
@@ -130,7 +148,7 @@
 				android:id="@+id/browse_content_button"
 				style="@style/LauncherMenuButton.Universal"
 				android:layout_width="match_parent"
-				android:layout_height="@dimen/_38sdp"
+				android:layout_height="@dimen/_36sdp"
 				android:visibility="gone"
 				android:text="@string/browse_content_button"
 				android:drawableStart="@drawable/ic_px_folder" />
@@ -142,10 +160,10 @@
 		android:id="@+id/k67_banner"
 		android:layout_width="0dp"
 		android:layout_height="0dp"
-		android:layout_marginStart="@dimen/_12sdp"
+		android:layout_marginStart="@dimen/_6sdp"
 		android:layout_marginEnd="@dimen/_6sdp"
 		android:layout_marginTop="@dimen/_12sdp"
-		android:layout_marginBottom="@dimen/_10sdp"
+		android:layout_marginBottom="@dimen/_8sdp"
 		android:background="@drawable/k67_banner"
 		android:gravity="center"
 		android:text="67 launcher"
@@ -154,34 +172,34 @@
 		android:textStyle="bold"
 		app:layout_constraintTop_toTopOf="parent"
 		app:layout_constraintBottom_toTopOf="@id/_background_display_view"
-		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintEnd_toEndOf="@id/pane_guideline" />
+		app:layout_constraintStart_toStartOf="@id/pane_guideline"
+		app:layout_constraintEnd_toEndOf="parent" />
 
-	<!-- بطاقة النسخة وزر اللعب -->
+	<!-- بطاقة النسخة وزر التشغيل -->
 	<View
 		android:id="@+id/_background_display_view"
 		android:layout_width="0dp"
 		android:layout_height="0dp"
-		android:layout_marginStart="@dimen/_12sdp"
+		android:layout_marginStart="@dimen/_6sdp"
 		android:layout_marginEnd="@dimen/_6sdp"
-		android:layout_marginBottom="@dimen/_12sdp"
+		android:layout_marginBottom="@dimen/_8sdp"
 		android:background="@drawable/k67_card"
 		android:translationZ="-1dp"
-		app:layout_constraintStart_toStartOf="parent"
-		app:layout_constraintEnd_toEndOf="@id/pane_guideline"
-		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintStart_toStartOf="@id/pane_guideline"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintBottom_toTopOf="@id/k67_news"
 		app:layout_constraintTop_toTopOf="@id/k67_version_label" />
 
 	<TextView
 		android:id="@+id/k67_version_label"
 		android:layout_width="0dp"
 		android:layout_height="wrap_content"
-		android:paddingTop="@dimen/_10sdp"
-		android:paddingStart="@dimen/_14sdp"
-		android:paddingEnd="@dimen/_14sdp"
+		android:paddingTop="@dimen/_8sdp"
+		android:paddingStart="@dimen/_12sdp"
+		android:paddingEnd="@dimen/_12sdp"
 		android:text="النسخة المحددة"
 		android:textColor="@color/secondary_text"
-		android:textSize="@dimen/_11ssp"
+		android:textSize="@dimen/_10ssp"
 		app:layout_constraintBottom_toTopOf="@id/mc_version_spinner"
 		app:layout_constraintStart_toStartOf="@id/_background_display_view"
 		app:layout_constraintEnd_toEndOf="@id/_background_display_view" />
@@ -191,37 +209,54 @@
 		android:layout_width="0dp"
 		android:layout_height="@dimen/_48sdp"
 		android:layout_marginStart="@dimen/_8sdp"
+		android:layout_marginBottom="@dimen/_8sdp"
 		android:background="@android:color/transparent"
 		android:drawableEnd="@drawable/spinner_arrow"
 		app:drawableEndSize="@dimen/padding_heavy"
 		app:drawableStartIntegerScaling="true"
 		app:drawableStartSize="@dimen/_36sdp"
 		app:drawableEndPadding="@dimen/_1sdp"
-		app:layout_constraintBottom_toTopOf="@id/play_button"
+		app:layout_constraintBottom_toBottomOf="@id/_background_display_view"
 		app:layout_constraintEnd_toStartOf="@+id/edit_profile_button"
 		app:layout_constraintStart_toStartOf="@id/_background_display_view" />
 
 	<ImageButton
 		android:id="@+id/edit_profile_button"
-		android:layout_width="@dimen/_48sdp"
+		android:layout_width="@dimen/_44sdp"
 		android:layout_height="@dimen/_48sdp"
-		android:layout_marginEnd="@dimen/_8sdp"
 		android:background="?android:attr/selectableItemBackground"
 		android:src="@drawable/ic_px_edit"
 		app:layout_constraintBottom_toBottomOf="@+id/mc_version_spinner"
-		app:layout_constraintEnd_toEndOf="@id/_background_display_view"
+		app:layout_constraintEnd_toStartOf="@id/play_button"
 		app:layout_constraintTop_toTopOf="@+id/mc_version_spinner" />
 
 	<com.kdt.mcgui.MineButton
 		android:id="@+id/play_button"
-		android:layout_width="0dp"
-		android:layout_height="@dimen/_58sdp"
-		android:layout_marginHorizontal="@dimen/_14sdp"
-		android:layout_marginBottom="@dimen/_24sdp"
+		android:layout_width="@dimen/_110sdp"
+		android:layout_height="@dimen/_48sdp"
+		android:layout_marginEnd="@dimen/_10sdp"
 		android:textAllCaps="true"
 		android:text="@string/main_play"
+		app:layout_constraintBottom_toBottomOf="@+id/mc_version_spinner"
+		app:layout_constraintEnd_toEndOf="@id/_background_display_view"
+		app:layout_constraintTop_toTopOf="@+id/mc_version_spinner" />
+
+	<!-- شريط الأخبار -->
+	<TextView
+		android:id="@+id/k67_news"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:layout_marginStart="@dimen/_6sdp"
+		android:layout_marginEnd="@dimen/_6sdp"
+		android:layout_marginBottom="@dimen/_12sdp"
+		android:background="@drawable/k67_card"
+		android:gravity="center_vertical"
+		android:padding="@dimen/_10sdp"
+		android:text="مرحبًا بك في 67 launcher! استمتع بأخف تجربة ماينكرافت جافا على جوالك."
+		android:textColor="@color/secondary_text"
+		android:textSize="@dimen/_10ssp"
 		app:layout_constraintBottom_toBottomOf="parent"
-		app:layout_constraintStart_toStartOf="@id/_background_display_view"
-		app:layout_constraintEnd_toEndOf="@id/_background_display_view" />
+		app:layout_constraintStart_toStartOf="@id/pane_guideline"
+		app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
