@@ -12,6 +12,7 @@ import android.os.Bundle;
 import android.system.Os;
 import android.view.View;
 import android.widget.ImageButton;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -56,6 +57,10 @@ public class LauncherActivity extends BaseActivity {
 
     private FragmentContainerView mFragmentView;
     private ImageButton mSettingsButton;
+    private TextView mNavHome;
+    private TextView mNavInstances;
+    private TextView mNavSettings;
+    private TextView mNavAbout;
     private ProgressLayout mProgressLayout;
     private ProgressServiceKeeper mProgressServiceKeeper;
     private NotificationManager mNotificationManager;
@@ -67,6 +72,7 @@ public class LauncherActivity extends BaseActivity {
         public void onFragmentResumed(@NonNull FragmentManager fm, @NonNull Fragment f) {
             mSettingsButton.setImageDrawable(ContextCompat.getDrawable(getBaseContext(), f instanceof MainMenuFragment
                     ? R.drawable.ic_px_sliders : R.drawable.ic_px_home));
+            updateNav(f);
         }
     };
 
@@ -192,6 +198,7 @@ public class LauncherActivity extends BaseActivity {
         ProgressKeeper.addTaskCountListener((mProgressServiceKeeper = new ProgressServiceKeeper(this)));
 
         mSettingsButton.setOnClickListener(mSettingButtonListener);
+        setupNavigation();
         ProgressKeeper.addTaskCountListener(mProgressLayout);
         ExtraCore.addExtraListener(ExtraConstants.BACK_PREFERENCE, mBackPreferenceListener);
         ExtraCore.addExtraListener(ExtraConstants.SELECT_AUTH_METHOD, mSelectAuthMethod);
@@ -327,10 +334,54 @@ public class LauncherActivity extends BaseActivity {
                 .apply();
     }
 
+    /** Wires the sidebar buttons (they only exist in the landscape layout) */
+    private void setupNavigation() {
+        if(mNavHome == null) return;
+
+        mNavHome.setOnClickListener(v -> {
+            FragmentManager manager = getSupportFragmentManager();
+            if(manager.isStateSaved()) return;
+            Fragment fragment = manager.findFragmentById(mFragmentView.getId());
+            if(!(fragment instanceof MainMenuFragment)) Tools.backToMainMenu(this);
+        });
+
+        mNavSettings.setOnClickListener(v -> {
+            FragmentManager manager = getSupportFragmentManager();
+            if(manager.isStateSaved()) return;
+            Fragment fragment = manager.findFragmentById(mFragmentView.getId());
+            if(fragment instanceof MainMenuFragment) {
+                Tools.swapFragment(this, LauncherPreferenceFragment.class, SETTING_FRAGMENT_TAG, null);
+            }
+        });
+
+        mNavInstances.setOnClickListener(v ->
+                Toast.makeText(this, "صفحة النسخ قريبًا", Toast.LENGTH_SHORT).show());
+
+        mNavAbout.setOnClickListener(v ->
+                new AlertDialog.Builder(this)
+                        .setTitle("67 launcher")
+                        .setMessage("لانشر ماينكرافت جافا للجوال.\nمبني على MojoLauncher وPojavLauncher.")
+                        .setPositiveButton(android.R.string.ok, null)
+                        .show());
+
+        updateNav(null);
+    }
+
+    /** Highlights the sidebar item that matches the visible screen */
+    private void updateNav(Fragment f) {
+        if(mNavHome == null) return;
+        mNavHome.setSelected(f instanceof MainMenuFragment);
+        mNavSettings.setSelected(f instanceof LauncherPreferenceFragment);
+    }
+
     /** Stuff all the view boilerplate here */
     private void bindViews(){
         mFragmentView = findViewById(R.id.container_fragment);
         mSettingsButton = findViewById(R.id.setting_button);
         mProgressLayout = findViewById(R.id.progress_layout);
+        mNavHome = findViewById(R.id.nav_home);
+        mNavInstances = findViewById(R.id.nav_instances);
+        mNavSettings = findViewById(R.id.nav_settings);
+        mNavAbout = findViewById(R.id.nav_about);
     }
 }
