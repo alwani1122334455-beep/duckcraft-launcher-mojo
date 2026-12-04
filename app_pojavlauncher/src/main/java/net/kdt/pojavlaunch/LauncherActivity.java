@@ -31,6 +31,8 @@ import net.kdt.pojavlaunch.authenticator.accounts.Accounts;
 import net.kdt.pojavlaunch.extra.ExtraConstants;
 import net.kdt.pojavlaunch.extra.ExtraCore;
 import net.kdt.pojavlaunch.extra.ExtraListener;
+import net.kdt.pojavlaunch.fragments.InstanceManageFragment;
+import net.kdt.pojavlaunch.fragments.InstancesFragment;
 import net.kdt.pojavlaunch.fragments.MainMenuFragment;
 import net.kdt.pojavlaunch.fragments.MicrosoftLoginFragment;
 import net.kdt.pojavlaunch.fragments.SelectAuthFragment;
@@ -354,8 +356,14 @@ public class LauncherActivity extends BaseActivity {
             }
         });
 
-        mNavInstances.setOnClickListener(v ->
-                Toast.makeText(this, "صفحة النسخ قريبًا", Toast.LENGTH_SHORT).show());
+        mNavInstances.setOnClickListener(v -> {
+            FragmentManager manager = getSupportFragmentManager();
+            if(manager.isStateSaved()) return;
+            Fragment fragment = manager.findFragmentById(mFragmentView.getId());
+            if(fragment instanceof InstancesFragment) return;
+            if(!(fragment instanceof MainMenuFragment)) Tools.backToMainMenu(this);
+            Tools.swapFragment(this, InstancesFragment.class, InstancesFragment.TAG, null);
+        });
 
         mNavAbout.setOnClickListener(v ->
                 new AlertDialog.Builder(this)
@@ -371,6 +379,7 @@ public class LauncherActivity extends BaseActivity {
     private void updateNav(Fragment f) {
         if(mNavHome == null) return;
         mNavHome.setSelected(f instanceof MainMenuFragment);
+        mNavInstances.setSelected(f instanceof InstancesFragment || f instanceof InstanceManageFragment);
         mNavSettings.setSelected(f instanceof LauncherPreferenceFragment);
     }
 
