@@ -28,6 +28,8 @@ public class Instance extends DisplayInstance {
     public String selectedRuntime;
     public String controlLayout;
     public boolean sharedData;
+    public long lastPlayed;
+    public long playTimeMs;
 
     protected Instance() {
     }
