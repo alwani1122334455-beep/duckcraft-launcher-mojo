@@ -328,6 +328,7 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
 
     @Override
     protected void onPause() {
+        recordPlayTime();
         ContextExecutor.clearActivity();
         mGyroControl.disable();
         // Avoid going through the JNI each time.
@@ -354,9 +355,21 @@ public class MainActivity extends BaseActivity implements ControlButtonMenuListe
     }
 
     @Override
-    protected void onDestroy() {
+        protected void onDestroy() {
         super.onDestroy();
         ContextExecutor.clearActivity();
+    }
+
+    private long mResumeTime = 0;
+
+    /** Adds the time since the last resume to the instance play time (67 launcher) */
+    private void recordPlayTime() {
+        if(mResumeTime == 0 || instance == null) return;
+        long elapsed = android.os.SystemClock.elapsedRealtime() - mResumeTime;
+        mResumeTime = 0;
+        if(elapsed <= 0) return;
+        instance.playTimeMs += elapsed;
+        instance.maybeWrite();
     }
 
     @Override
