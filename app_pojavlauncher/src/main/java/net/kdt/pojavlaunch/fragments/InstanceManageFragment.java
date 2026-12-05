@@ -6,6 +6,7 @@ import android.content.Context;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.text.format.DateUtils;
 import android.text.format.Formatter;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -97,7 +98,9 @@ public class InstanceManageFragment extends Fragment {
         title.setText(Tools.isValidString(mInstance.name) ? mInstance.name : mInstance.versionId);
         badge.setText(mInstance.versionId);
         status.setText((mInstance.installer != null ? "يحتاج إكمال التثبيت" : "جاهز للعب")
-                + "  •  " + (mInstance.sharedData ? "بيانات مشتركة" : "بيانات خاصة بالنسخة"));
+                + "  •  " + (mInstance.sharedData ? "بيانات مشتركة" : "بيانات خاصة بالنسخة")
+                + "\nآخر لعب: " + formatLastPlayed(mInstance.lastPlayed)
+                + "  •  وقت اللعب: " + formatPlayTime(mInstance.playTimeMs));
         icon.setImageDrawable(InstanceIconProvider.fetchIcon(getResources(), mInstance));
 
         editButton.setOnClickListener(v -> Tools.swapFragment(requireActivity(),
@@ -172,6 +175,22 @@ public class InstanceManageFragment extends Fragment {
         mBrowseButton.setText(TAB_BROWSE_LABELS[tab]);
         mEmpty.setText(TAB_EMPTY[tab]);
         reloadFiles();
+    }
+
+        private String formatLastPlayed(long time) {
+        if (time <= 0) return "لم يُلعب بعد";
+        if (DateUtils.isToday(time)) return "اليوم";
+        if (DateUtils.isToday(time + DateUtils.DAY_IN_MILLIS)) return "أمس";
+        return DateFormat.getDateInstance().format(new Date(time));
+    }
+
+    private String formatPlayTime(long ms) {
+        if (ms <= 0) return "0 د";
+        long minutes = ms / 60000L;
+        if (minutes < 1) return "أقل من دقيقة";
+        long hours = minutes / 60;
+        long rest = minutes % 60;
+        return hours == 0 ? rest + " د" : hours + " س " + rest + " د";
     }
 
     private File currentDir() {
